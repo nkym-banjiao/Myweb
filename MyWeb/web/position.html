@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>衡阳地理位置 - 雁城介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        /* 导航样式 */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+        
+        .logo span {
+            color: #d32f2f;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #2c5aa0;
+            color: white;
+        }
+        
+        /* 主内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+        /* 页面内容样式 */
+        .page-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-top: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2c5aa0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .content-card {
+            margin-bottom: 30px;
+        }
+        
+        .content-card h2 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .content-card p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .content-card ul, .content-card ol {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .content-card li {
+            margin-bottom: 8px;
+        }
+        
+        /* 图片样式 */
+        .image-container {
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        /* 特色部分 */
+        .highlight {
+            background-color: #f0f7ff;
+            border-left: 5px solid #2c5aa0;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        /* 地图特色样式 */
+        .map-feature {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 25px 0;
+        }
+        
+        .map-item {
+            flex: 0 0 calc(33.333% - 15px);
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        
+        .map-item h3 {
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">衡阳<span>·雁城</span></div>
+                <ul class="nav-links">
+                    <li><a href="../index.html">首页</a></li>
+                    <li><a href="position.html">地理位置</a></li>
+                    <li><a href="history.html">衡阳历史</a></li>
+                    <li><a href="scenery.html">风景名胜</a></li>
+                    <li><a href="food.html">衡阳美食</a></li>
+                    <li><a href="development.html">衡阳发展</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="container">
+        <!-- 地理位置页面内容 -->
+        <div class="page-content">
+            <div class="page-header">
+                <h1>衡阳地理位置</h1>
+                <p>湘江中游，南岳衡山之南</p>
+            </div>
+            
+            <div class="content-card">
+                <div class="image-container">
+                    <img src="../image/02.jpg" alt="衡阳地理示意图">
+                    <div class="image-caption">衡阳地理示意图</div>
+                </div>
+                
+                <h2>地理位置与行政区划</h2>
+                <p>衡阳市位于湖南省中南部，湘江中游，南岳衡山之南。地处东经110°32'16"～113°16'32"，北纬26°07'05"～27°28'24"之间。东邻株洲市、郴州市，南接永州市，西靠邵阳市、娄底市，北连湘潭市。全市总面积1.53万平方公里。</p>
+                
+                <div class="map-feature">
+                    <div class="map-item">
+                        <h3>地理位置</h3>
+                        <p>湖南省中南部</p>
+                        <p>湘江中游</p>
+                    </div>
+                    <div class="map-item">
+                        <h3>经纬度</h3>
+                        <p>东经110°32'～113°16'</p>
+                        <p>北纬26°07'～27°28'</p>
+                    </div>
+                    <div class="map-item">
+                        <h3>总面积</h3>
+                        <p>1.53万平方公里</p>
+                    </div>
+                </div>
+                
+                <h2>地形地貌</h2>
+                <p>衡阳地形以丘陵为主，整个地势由西南向东北倾斜。地貌类型多样，山地、丘陵、岗地、平原、水面面积分别占总面积的21%、27%、27%、22%、3%。</p>
+                
+                <p>衡阳市处于衡阳红层盆地中部的残丘阶地区域，地貌类型以平原和岗地为主。湘江纵贯全境，形成宽阔的河谷平原。南岳衡山位于衡阳市北部，是中国五岳之一，主峰祝融峰海拔1300.2米。</p>
+                
+                <h2>气候特征</h2>
+                <p>衡阳属亚热带季风气候，具有以下特征：</p>
+                <ul>
+                    <li><strong>四季分明</strong> - 春季温和多雨，夏季炎热湿润，秋季凉爽干燥，冬季寒冷少雨</li>
+                    <li><strong>热量充足</strong> - 年平均气温17.5℃～18.1℃，无霜期长</li>
+                    <li><strong>雨量充沛</strong> - 年平均降水量1200～1400毫米</li>
+                    <li><strong>日照充足</strong> - 年平均日照时数1500～1700小时</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p><strong>气候优势：</strong>衡阳的气候条件适宜多种农作物生长，特别是水稻、油菜、茶叶等亚热带作物。充足的光照和雨水为农业发展提供了优越条件。</p>
+                </div>
+                
+                <h2>水系与水资源</h2>
+                <p>湘江是衡阳的母亲河，自西南向东北流经全境，境内全长266公里。此外，还有耒水、蒸水、洣水等主要支流。全市水资源总量丰富，建有大型水库2座，中型水库23座。</p>
+            
+                <h2>行政区划</h2>
+                <p>衡阳市下辖5个市辖区、5个县，代管2个县级市：</p>
+                <ul>
+                    <li><strong>市辖区</strong>：雁峰区、石鼓区、珠晖区、蒸湘区、南岳区</li>
+                    <li><strong>县级市</strong>：耒阳市、常宁市</li>
+                    <li><strong>县</strong>：衡阳县、衡南县、衡山县、衡东县、祁东县</li>
+                </ul>
+                
+                <p>南岳区是衡阳市唯一的旅游区，以衡山风景区为核心，是国家级重点风景名胜区。衡阳市人民政府驻蒸湘区。</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
