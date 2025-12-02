@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>衡阳历史 - 雁城介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        /* 导航样式 */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+        
+        .logo span {
+            color: #d32f2f;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #2c5aa0;
+            color: white;
+        }
+        
+        /* 主内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+        /* 页面内容样式 */
+        .page-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-top: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2c5aa0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .content-card {
+            margin-bottom: 30px;
+        }
+        
+        .content-card h2 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .content-card p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .content-card ul, .content-card ol {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .content-card li {
+            margin-bottom: 8px;
+        }
+        
+        /* 图片样式 */
+        .image-container {
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        /* 特色部分 */
+        .highlight {
+            background-color: #f0f7ff;
+            border-left: 5px solid #2c5aa0;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        /* 时间线样式 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #2c5aa0;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #2c5aa0;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+       
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">衡阳<span>·雁城</span></div>
+                <ul class="nav-links">
+                    <li><a href="../index.html">首页</a></li>
+                    <li><a href="position.html">地理位置</a></li>
+                    <li><a href="history.html">衡阳历史</a></li>
+                    <li><a href="scenery.html">风景名胜</a></li>
+                    <li><a href="food.html">衡阳美食</a></li>
+                    <li><a href="development.html">衡阳发展</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="container">
+        <!-- 衡阳历史页面内容 -->
+        <div class="page-content">
+            <div class="page-header">
+                <h1>衡阳历史</h1>
+                <p>历史悠久的文化名城</p>
+            </div>
+            
+            <div class="content-card">
+                <div class="image-container">
+                    <img src="../image/03.png" alt="衡阳古建筑">
+                    <div class="image-caption">衡阳古建筑 - 石鼓书院</div>
+                </div>
+                
+                <h2>古代历史</h2>
+                <p>衡阳历史悠久，早在远古时期就有人类活动。据考古发现，距今约5000年前的新石器时代晚期，衡阳地区已有先民在此繁衍生息。</p>
+                
+                <p>春秋战国时期，衡阳属楚国。秦朝统一后，置耒县，属长沙郡。西汉高祖五年（公元前202年）置酃县，属长沙国。三国时期，衡阳属吴国，公元257年，吴国分长沙郡西部置衡阳郡，郡治设在湘乡，这是"衡阳"作为地名首次出现。</p>
+                
+                <!-- 历史时间线 -->
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">先秦时期</div>
+                            <p>衡阳地区属楚国，已有农耕文明和青铜文化。耒水流域是重要的农耕区。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">秦汉时期</div>
+                            <p>秦置耒县，属长沙郡。西汉置酃县，属长沙国。开始形成稳定的行政区划。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">三国时期</div>
+                            <p>公元257年，吴国分长沙郡西部置衡阳郡，"衡阳"作为地名首次出现。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>唐宋元明清时期</h2>
+                <p>唐朝时期，衡州已成为湖南的重要州府。宋代，衡阳文化繁荣，石鼓书院成为中国四大书院之一，理学大家周敦颐、朱熹等曾在此讲学。明清时期，衡阳作为湘南重镇，经济文化进一步发展。</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">唐朝</div>
+                            <p>衡州成为湖南重要州府，经济文化得到发展，人口增加。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">宋朝</div>
+                            <p>石鼓书院成为全国四大书院之一，衡阳文化繁荣，理学兴盛。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">明清时期</div>
+                            <p>衡阳成为湘南重镇，商业繁荣，是重要的商品集散地。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>近代历史</h2>
+                <p>近代以来，衡阳在中国历史上扮演了重要角色：</p>
+                <ul>
+                    <li><strong>太平天国时期</strong> - 太平军曾在此与清军激战，衡阳成为重要的军事据点</li>
+                    <li><strong>辛亥革命</strong> - 衡阳是湖南辛亥革命的重要地区之一，许多衡阳籍人士参与革命活动</li>
+                    <li><strong>抗日战争</strong> - 衡阳保卫战是中国抗战史上最为惨烈的城市保卫战之一，中国军队以少敌多，坚守衡阳47天，沉重打击了日军</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p><strong>衡阳保卫战（1944年）</strong>：又称"衡阳会战"，是中国抗战后期的一次重要战役。中国军队第10军约1.7万人在方先觉将军率领下，抗击日军10余万人的进攻，坚守衡阳47天，创造了中国抗战史上守城时间最长的记录。此战被日军称为"苦难的战役"，大大延缓了日军打通大陆交通线的计划。</p>
+                </div>
+                
+                <div class="image-container">
+                    <img src="../image/04.jpg" alt="衡阳保卫战纪念">
+                    <div class="image-caption">衡阳抗战纪念城碑</div>
+                </div>
+                
+                <h2>现代发展</h2>
+                <p>新中国成立后，衡阳作为中南地区重要的工业城市快速发展。1950年设立衡阳市，1983年升格为地级市。改革开放以来，衡阳经济持续发展，城市面貌日新月异。</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">1950年</div>
+                            <p>设立衡阳市，开始工业化建设，成为中南地区重要工业基地。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">1983年</div>
+                            <p>衡阳升格为地级市，行政区划调整，城市发展进入新阶段。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">21世纪</div>
+                            <p>衡阳成为湖南省域副中心城市，经济、文化、社会全面发展。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>历史文化名人</h2>
+                <p>衡阳历史悠久，涌现了许多历史文化名人：</p>
+                <ul>
+                    <li><strong>蔡伦</strong> - 东汉时期造纸术的发明者，耒阳人，对世界文明发展产生深远影响</li>
+                    <li><strong>王船山</strong> - 明末清初思想家、哲学家，衡阳人，与顾炎武、黄宗羲并称明末清初三大思想家</li>
+                    <li><strong>罗荣桓</strong> - 中华人民共和国元帅，衡东人，中国人民解放军的创建者之一</li>
+                    <li><strong>夏明翰</strong> - 革命烈士，衡阳人，以"砍头不要紧，只要主义真"的诗句闻名</li>
+                </ul>
+                
+                <p>这些历史文化名人不仅是衡阳的骄傲，也为中华民族的发展作出了重要贡献。</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

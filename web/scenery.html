@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>衡阳风景名胜 - 雁城介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        /* 导航样式 */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+        
+        .logo span {
+            color: #d32f2f;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+		.nav-links a:hover, .nav-links a.active {
+            background-color: #2c5aa0;
+            color: white;
+        }
+        }
+        /* 主内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+
+        /* 页面内容样式 */
+        .page-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-top: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2c5aa0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .content-card {
+            margin-bottom: 30px;
+        }
+        
+        .content-card h2 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .content-card p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .content-card ul, .content-card ol {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .content-card li {
+            margin-bottom: 8px;
+        }
+        
+        /* 图片样式 */
+        .image-container {
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        /* 特色部分 */
+        .highlight {
+            background-color: #f0f7ff;
+            border-left: 5px solid #2c5aa0;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        /* 景点卡片样式 */
+        .attraction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .attraction-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .attraction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .attraction-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .attraction-content {
+            padding: 20px;
+        }
+        
+        .attraction-title {
+            color: #2c5aa0;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .attraction-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">衡阳<span>·雁城</span></div>
+              <ul class="nav-links">
+                    <li><a href="../index.html">首页</a></li>
+                    <li><a href="position.html">地理位置</a></li>
+                    <li><a href="history.html">衡阳历史</a></li>
+                    <li><a href="scenery.html">风景名胜</a></li>
+                    <li><a href="food.html">衡阳美食</a></li>
+                    <li><a href="development.html">衡阳发展</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="container">
+       
+        <!-- 风景名胜页面内容 -->
+        <div class="page-content">
+            <div class="page-header">
+                <h1>衡阳风景名胜</h1>
+                <p>南岳衡山，风光无限</p>
+            </div>
+            
+            <div class="content-card">
+                <h2>南岳衡山</h2>
+                <p>衡山，又名南岳，是中国五岳之一，位于衡阳市南岳区。衡山是中国著名的道教、佛教圣地，环山有寺、庙、庵、观200多处。衡山景色秀丽，四季景色各异，自古以来就是著名的旅游胜地。</p>
+                
+                <div class="image-container">
+                    <img src="../image/14.png" alt="南岳衡山">
+                    <div class="image-caption">南岳衡山</div>
+                </div>
+                
+                <p>衡山主要景点包括：</p>
+                <ul>
+                    <li><strong>祝融峰</strong> - 衡山最高峰，海拔1300.2米，是观云海、日出的最佳地点</li>
+                    <li><strong>南岳大庙</strong> - 中国南方规模最大、保存最完整的古建筑群之一</li>
+                    <li><strong>藏经殿</strong> - 位于祥光峰下，以秀美著称，周围古木参天</li>
+                    <li><strong>方广寺</strong> - 以深邃幽静闻名，素有"方广寺之深"的说法</li>
+                    <li><strong>水帘洞</strong> - 衡山最大的瀑布景观，瀑布从绝壁上飞泻而下</li>
+                    <li><strong>麻姑仙境</strong> - 以麻姑传说为主题的景点，环境清幽</li>
+                    <li><strong>南天门</strong> - 衡山前后山的分界点，是登山的重要节点</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p><strong>衡山特色：</strong>衡山不仅是风景名胜区，还是宗教文化名山。山上道教宫观和佛教寺庙并存，体现了中国宗教文化的融合。此外，衡山也是中华寿文化的重要代表，有"寿岳"之称。</p>
+                </div>
+                
+                <h2>衡山主要景点介绍</h2>
+                
+                <div class="attraction-grid">
+                    <div class="attraction-card">
+                        <img src="../image/18.jpg" alt="祝融峰" class="attraction-image">
+                        <div class="attraction-content">
+                            <h3 class="attraction-title">祝融峰</h3>
+                            <p class="attraction-desc">衡山最高峰，海拔1300.2米，相传是火神祝融的栖息地。峰顶有祝融殿，是观云海、日出的最佳地点。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-card">
+                        <img src="../image/16.jpg" alt="南岳大庙" class="attraction-image">
+                        <div class="attraction-content">
+                            <h3 class="attraction-title">南岳大庙</h3>
+                            <p class="attraction-desc">中国南方规模最大、保存最完整的古建筑群之一，集佛、道、儒三教共存于一庙，建筑宏伟壮观。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-card">
+                        <img src="../image/19.png" alt="水帘洞" class="attraction-image">
+                        <div class="attraction-content">
+                            <h3 class="attraction-title">水帘洞</h3>
+                            <p class="attraction-desc">衡山最大的瀑布景观，瀑布从绝壁上飞泻而下，形似水帘。周围环境清幽，是夏日避暑的好去处。</p>
+                        </div>
+                    </div>
+					<div class="attraction-card">
+                        <img src="../image/17.jpg" alt="忠烈祠" class="attraction-image">
+                        <div class="attraction-content">
+                            <h3 class="attraction-title">忠烈祠</h3>
+                            <p class="attraction-desc">南岳忠烈祠是中国建筑最早、规模最大的抗日战争纪念地之一，也是抗日战争和世界反法西斯战争的重要纪念地之一。中华民族阵亡将士的总神位设立于此。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>其他著名景点</h2>
+                
+                <h3>石鼓书院</h3>
+                <p>石鼓书院是中国古代四大书院之一，始建于唐朝，迄今已有1200多年历史。书院坐落于衡阳市石鼓区，三面环水，环境清幽。宋代理学家朱熹曾在此讲学，是湖湘文化的重要发源地。</p>
+                
+                <div class="image-container">
+                    <img src="../image/03.png" alt="石鼓书院">
+                    <div class="image-caption">石鼓书院 - 中国古代四大书院之一</div>
+                </div>
+                
+                
+                <div class="attraction-grid">
+                    <div class="attraction-card">
+                        <img src="../image/20.jpg" alt="蔡伦竹海" class="attraction-image">
+                        <div class="attraction-content">
+                            <h3 class="attraction-title">蔡伦竹海</h3>
+                            <p class="attraction-desc">中国最大的连片竹海之一，面积达16万亩，空气清新，是生态旅游和休闲度假的好去处。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-card">
+                        <img src="../image/21.png" alt="江口鸟洲" class="attraction-image">
+                        <div class="attraction-content">
+                            <h3 class="attraction-title">江口鸟洲</h3>
+                            <p class="attraction-desc">候鸟的重要栖息地，每年有数十万只鸟在此栖息繁衍，被誉为"鸟的天堂"。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-card">
+                        <img src="../image/22.jpg" alt="岣嵝峰" class="attraction-image">
+                        <div class="attraction-content">
+                            <h3 class="attraction-title">岣嵝峰国家森林公园</h3>
+                            <p class="attraction-desc">以奇峰怪石、古树名木、清泉瀑布为特色，森林覆盖率高达95%，是天然氧吧。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>旅游小贴士</h2>
+                <div class="highlight">
+                    <p><strong>最佳旅游时间：</strong>衡阳最佳旅游时间为春秋两季，尤其是4-5月和9-10月。此时气候宜人，景色最美。</p>
+                    <p><strong>衡山四季特色：</strong>春季山花烂漫，夏季清凉避暑，秋季红叶满山，冬季雪景迷人。</p>
+                    <p><strong>交通建议：</strong>衡山景区有索道和环保车，可根据体力选择登山方式。建议提前规划好行程。</p>
+                    <p><strong>住宿推荐：</strong>衡山山上有各种档次的宾馆和客栈，山下的南岳区也有丰富的住宿选择。</p>
+                    <p><strong>特色活动：</strong>南岳庙会、衡山国际自行车赛、冬季雾凇观赏等。</p>
+                </div>
+                
+                <h2>旅游线路推荐</h2>
+                <p>根据不同时间和需求，推荐以下旅游线路：</p>
+                <ul>
+                    <li><strong>一日游线路：</strong>南岳大庙 → 游客中心 → 环保车至半山亭 → 索道至南天门 → 步行至祝融峰 → 返回</li>
+                    <li><strong>二日游线路：</strong>第一天：南岳大庙 → 水帘洞 → 忠烈祠；第二天：登山至祝融峰 → 藏经殿 → 方广寺</li>
+                    <li><strong>文化之旅：</strong>南岳大庙 → 磨镜台 → 福严寺 → 南台寺 → 邺侯书院</li>
+                    <li><strong>自然风光之旅：</strong>祝融峰 → 藏经殿 → 麻姑仙境 → 灵芝泉 → 水帘洞</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+ 
+    </script>
+</body>
+</html>

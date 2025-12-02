@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>衡阳美食 - 雁城介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        /* 导航样式 */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+        
+        .logo span {
+            color: #d32f2f;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #2c5aa0;
+            color: white;
+        }
+        
+        /* 主内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+    
+        /* 页面内容样式 */
+        .page-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-top: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2c5aa0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .content-card {
+            margin-bottom: 30px;
+        }
+        
+        .content-card h2 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .content-card p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .content-card ul, .content-card ol {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .content-card li {
+            margin-bottom: 8px;
+        }
+        
+        /* 图片样式 */
+        .image-container {
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        /* 特色部分 */
+        .highlight {
+            background-color: #f0f7ff;
+            border-left: 5px solid #2c5aa0;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        /* 美食卡片样式 */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .food-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .food-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .food-content {
+            padding: 20px;
+        }
+        
+        .food-title {
+            color: #2c5aa0;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .food-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* 美食标签 */
+        .food-tag {
+            display: inline-block;
+            background-color: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">衡阳<span>·雁城</span></div>
+                <ul class="nav-links">
+                    <li><a href="../index.html">首页</a></li>
+                    <li><a href="position.html">地理位置</a></li>
+                    <li><a href="history.html">衡阳历史</a></li>
+                    <li><a href="scenery.html">风景名胜</a></li>
+                    <li><a href="food.html">衡阳美食</a></li>
+                    <li><a href="development.html">衡阳发展</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="container">
+  
+        <!-- 衡阳美食页面内容 -->
+        <div class="page-content">
+            <div class="page-header">
+                <h1>衡阳美食</h1>
+                <p>湘菜重要流派，风味独特</p>
+            </div>
+
+                <h2>衡阳饮食文化</h2>
+                <p>衡阳菜是湘菜的重要流派，以香辣鲜美、口味浓郁著称。衡阳地处湘南，饮食文化受到湘菜、粤菜、客家菜等多种菜系的影响，形成了自己独特的风格。衡阳美食讲究"鲜、香、辣、醇"，注重食材本味，善于使用本地特色调料。</p>
+                
+                <div class="highlight">
+                    <p><strong>衡阳美食特点：</strong>衡阳菜以"辣"著称，但辣而不燥，香辣协调。衡阳人善于利用本地食材，如衡山竹笋、湘江鱼鲜、农家土鸡等，制作出富有地方特色的美食。同时，衡阳菜也注重营养搭配，讲究色、香、味、形俱佳。</p>
+                </div>
+                
+                <h2>特色菜肴</h2>
+                
+                <div class="food-grid">
+                    <div class="food-card">
+                        <img src="../image/05.jpg" alt="衡阳卤粉" class="food-image">
+                        <div class="food-content">
+                            <h3 class="food-title">衡阳卤粉</h3>
+                            <div>
+                                <span class="food-tag">特色小吃</span>
+                                <span class="food-tag">早餐</span>
+                            </div>
+                            <p class="food-desc">衡阳最有特色的美食之一，选用优质米粉，配以特制卤水、花生米、辣椒油、葱花等配料，味道香辣鲜美，是衡阳人最喜爱的早餐。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="food-card">
+                        <img src="../image/06.jpg" alt="鱼粉" class="food-image">
+                        <div class="food-content">
+                            <h3 class="food-title">鱼粉</h3>
+                            <div>
+                                <span class="food-tag">传统名吃</span>
+                                <span class="food-tag">早餐</span>
+                            </div>
+                            <p class="food-desc">衡阳的传统名小吃，以新鲜的鱼肉和米粉为主要原料，配以鱼汤、辣椒、葱花等，味道鲜美，营养丰富。其中，耒阳鱼粉最为有名。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="food-card">
+                        <img src="../image/07.jpg" alt="南岳素食" class="food-image">
+                        <div class="food-content">
+                            <h3 class="food-title">南岳素食</h3>
+                            <div>
+                                <span class="food-tag">佛教文化</span>
+                                <span class="food-tag">健康饮食</span>
+                            </div>
+                            <p class="food-desc">南岳衡山是佛教圣地，素食文化源远流长。南岳素食以豆制品、菌类、蔬菜为主要原料，制作精细，色香味形俱佳，有"素中珍品"之称。</p>
+                        </div>
+                    </div>
+					<div class="food-card">
+                        <img src="../image/11.jpg" alt="衡东土菜" class="food-image">
+                        <div class="food-content">
+                            <h3 class="food-title">衡东土菜</h3>
+                            <div>
+                                <span class="food-tag">传统名吃</span>
+                                <span class="food-tag">地方特色</span>
+                            </div>
+                            <p class="food-desc">衡东土菜是衡阳菜的重要分支，以"土、特、鲜、辣"为特点。代表菜品有衡东脆肚、黄贡椒炒肉、石湾脆肚等。衡东土菜注重食材的原汁原味，多选用本地农家食材，做法朴实但味道出众。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>特色小吃</h2>
+                
+                <div class="food-grid">
+                    <div class="food-card">
+                        <img src="../image/10.jpg" alt="刮凉粉" class="food-image">
+                        <div class="food-content">
+                            <h3 class="food-title">刮凉粉</h3>
+                            <div>
+                                <span class="food-tag">夏季小吃</span>
+                                <span class="food-tag">消暑</span>
+                            </div>
+                            <p class="food-desc">夏季消暑小吃，用绿豆淀粉制作，配以辣椒油、醋、蒜泥等调料，口感爽滑，酸辣开胃，是衡阳人夏季最喜爱的小吃之一。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="food-card">
+                        <img src="../image/09.jpg" alt="糍粑" class="food-image">
+                        <div class="food-content">
+                            <h3 class="food-title">糍粑</h3>
+                            <div>
+                                <span class="food-tag">传统食品</span>
+                                <span class="food-tag">节日食品</span>
+                            </div>
+                            <p class="food-desc">传统节日食品，用糯米蒸熟捣烂后制成，可煎、炸、烤、煮。外酥里嫩，糯香可口，是衡阳人逢年过节必备的食品。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="food-card">
+                        <img src="../image/12.jpg" alt="唆螺" class="food-image">
+                        <div class="food-content">
+                            <h3 class="food-title">唆螺</h3>
+                            <div>
+                                <span class="food-tag">夜宵</span>
+                                <span class="food-tag">下酒菜</span>
+                            </div>
+                            <p class="food-desc">夜宵常见美食，将田螺用特制调料炒制而成，味道香辣鲜美。吃时用嘴"唆"出螺肉，故称"唆螺"，是衡阳夜市的热门小吃。</p>
+                        </div>
+                    </div>
+					<div class="food-card">
+                        <img src="../image/08.jpg" alt="酥薄月饼" class="food-image">
+                        <div class="food-content">
+                            <h3 class="food-title">酥薄月饼</h3>
+                            <div>
+                                <span class="food-tag">小吃</span>
+                                <span class="food-tag">特产</span>
+                            </div>
+                            <p class="food-desc">衡阳传统糕点，皮薄馅多，酥脆香甜，是中秋节的传统食品</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>饮食街区推荐</h2>
+                <p>衡阳的美食街区主要集中在以下几个地方：</p>
+                
+                <div class="highlight">
+                    <p><strong>美食小贴士：</strong>衡阳人喜欢在夜市享用美食，晚上8点后是各大美食街最热闹的时候。建议游客晚上前往，感受衡阳的夜市文化。</p>
+                </div>
+                
+                <ol>
+                    <li><strong>进步巷美食街</strong> - 衡阳最著名的美食街，汇集了各种衡阳特色小吃，如卤粉、鱼粉、刮凉粉等，是游客必去的美食打卡地</li>
+                    <li><strong>南华大学周边</strong> - 学生聚集地，美食种类丰富，价格实惠，既有衡阳本地小吃，也有全国各地美食</li>
+                    <li><strong>解放路步行街</strong> - 商业中心区，既有高档餐厅也有特色小吃，适合不同消费层次的游客</li>
+                    <li><strong>南岳古镇</strong> - 可品尝正宗的南岳素食和当地特色菜肴，感受佛教饮食文化</li>
+                    <li><strong>雁峰区夜市</strong> - 衡阳最大的夜市之一，各种小吃摊贩云集，夜晚特别热闹</li>
+                </ol>
+                
+                <div class="image-container">
+                    <img src="../image/13.jpg" alt="衡阳美食街">
+                    <div class="image-caption">衡阳美食街夜景</div>
+                </div>
+                
+                <h2>衡阳特产</h2>
+                <p>除了现做现吃的美食，衡阳还有许多可以带走的特产：</p>
+                <ul>
+                    <li><strong>衡山云雾茶</strong> - 产于衡山的高山茶叶，香气清新，口感醇厚</li>
+                    <li><strong>衡阳卤味</strong> - 真空包装的卤味食品，便于携带和保存</li>
+                    <li><strong>南岳腐乳</strong> - 用传统工艺制作的腐乳，味道鲜美</li>
+                    <li><strong>耒阳红薯粉</strong> - 优质红薯制成的粉条，口感爽滑</li>
+                </ul>
+
+            </div>
+    </main>
+
+</body>
+</html>

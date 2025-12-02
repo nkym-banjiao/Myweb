@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>衡阳发展 - 雁城介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        /* 导航样式 */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+        
+        .logo span {
+            color: #d32f2f;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #2c5aa0;
+            color: white;
+        }
+        
+        /* 主内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+       
+        /* 页面内容样式 */
+        .page-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-top: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2c5aa0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .content-card {
+            margin-bottom: 30px;
+        }
+        
+        .content-card h2 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .content-card p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .content-card ul, .content-card ol {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .content-card li {
+            margin-bottom: 8px;
+        }
+        
+        /* 图片样式 */
+        .image-container {
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        /* 特色部分 */
+        .highlight {
+            background-color: #f0f7ff;
+            border-left: 5px solid #2c5aa0;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        /* 发展数据样式 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* 发展时间线 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #2c5aa0;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #2c5aa0;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+      
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">衡阳<span>·雁城</span></div>
+                <ul class="nav-links">
+                    <li><a href="../index.html">首页</a></li>
+                    <li><a href="position.html">地理位置</a></li>
+                    <li><a href="history.html">衡阳历史</a></li>
+                    <li><a href="scenery.html">风景名胜</a></li>
+                    <li><a href="food.html">衡阳美食</a></li>
+                    <li><a href="development.html">衡阳发展</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="container">
+      
+        <!-- 衡阳发展页面内容 -->
+        <div class="page-content">
+            <div class="page-header">
+                <h1>衡阳发展</h1>
+                <p>湖南省域副中心城市，湘南地区经济中心</p>
+            </div>
+            
+            <div class="content-card">
+                <div class="image-container">
+                    <img src="../image/24.jpg" alt="衡阳现代建筑">
+                    <div class="image-caption">衡阳现代城市建筑</div>
+                </div>
+                
+                <h2>经济发展概况</h2>
+                <p>衡阳是中南地区重要的工业城市，湖南省域副中心城市。近年来，衡阳经济持续健康发展，形成了完整的产业体系，经济总量在湖南省内位居前列。</p>
+                
+                <!-- 经济发展数据 -->
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">664万</div>
+                        <div class="stat-label">常住人口 (2021年)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">1.53万km²</div>
+                        <div class="stat-label">总面积</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">2位</div>
+                        <div class="stat-label">湖南省经济排名</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">12个</div>
+                        <div class="stat-label">区县市</div>
+                    </div>
+                </div>
+                
+                <h2>主要产业</h2>
+                <p>衡阳已形成多元化产业体系，主要产业包括：</p>
+                
+                <div class="highlight">
+                    <p><strong>产业优势：</strong>衡阳作为老工业基地，拥有完整的工业体系。近年来，衡阳积极推动产业转型升级，大力发展先进制造业、现代服务业和高新技术产业，形成了新的经济增长点。</p>
+                </div>
+                
+                <ul>
+                    <li><strong>先进制造业</strong> - 特变电工衡阳变压器有限公司是中国变压器行业龙头企业，产品远销海外；衡阳钢管集团是中国重要的钢管生产基地</li>
+                    <li><strong>电子信息产业</strong> - 富士康、欧姆龙等知名企业在衡阳设有生产基地，形成了完整的电子信息产业链</li>
+                    <li><strong>新材料产业</strong> - 水口山有色金属集团是中国铅锌工业的摇篮，衡阳已成为重要的有色金属生产基地</li>
+                    <li><strong>旅游业</strong> - 以南岳衡山为龙头的旅游业蓬勃发展，年接待游客量超过千万人次</li>
+                    <li><strong>现代农业</strong> - 粮食、油料、畜禽、蔬菜等产业优势明显，是全国重要的商品粮生产基地</li>
+                    <li><strong>现代服务业</strong> - 金融、物流、电子商务等现代服务业快速发展</li>
+                </ul>
+                
+                <h2>交通建设</h2>
+                <p>衡阳是中南地区重要的交通枢纽，交通网络完善：</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">铁路交通</div>
+                            <p>京广铁路、京广高铁、湘桂铁路、衡柳铁路、怀邵衡铁路、吉衡铁路在此交汇，衡阳东站是京广高铁的重要站点。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">公路网络</div>
+                            <p>京港澳高速、许广高速、泉南高速、衡邵高速、南岳高速等高速公路贯通全境，形成了"三纵三横"的高速公路网。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">航空运输</div>
+                            <p>衡阳南岳机场已开通至北京、上海、广州、深圳、成都、重庆、昆明等20多个城市的航线，年旅客吞吐量超过百万人次。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">水运航道</div>
+                            <p>湘江千吨级航道可通江达海，衡阳港是湖南重要的内河港口，年吞吐量超过千万吨。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-container">
+                    <img src="../image/23.png" alt="衡阳交通枢纽">
+                    <div class="image-caption">衡阳交通枢纽 - 衡阳东站</div>
+                </div>
+                
+                <h2>城市建设</h2>
+                <p>近年来，衡阳城市建设日新月异：</p>
+                <ol>
+                    <li><strong>城市框架扩大</strong> - 中心城区面积不断扩大，形成"一核多组团"的城市空间结构，建成区面积超过150平方公里</li>
+                    <li><strong>基础设施完善</strong> - 城市道路、供水、供电、供气、污水处理等基础设施不断完善，城市功能日益完善</li>
+                    <li><strong>生态环境改善</strong> - 持续推进湘江保护和治理，城市绿化覆盖率不断提高，成功创建国家园林城市</li>
+                    <li><strong>公共服务提升</strong> - 教育、医疗、文化、体育等公共服务设施不断完善，人民生活水平显著提高</li>
+                    <li><strong>智慧城市建设</strong> - 积极推进智慧城市建设，数字化、智能化水平不断提升</li>
+                </ol>
+                
+                <h2>科技创新</h2>
+                <p>衡阳拥有南华大学、衡阳师范学院等高等院校，以及多个国家级和省级科研机构。衡阳高新技术产业开发区是国家级高新区，已形成电子信息、生物医药、新材料等产业集群。</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">2所</div>
+                        <div class="stat-label">本科院校</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">15+</div>
+                        <div class="stat-label">科研机构</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">1个</div>
+                        <div class="stat-label">国家级高新区</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">500+</div>
+                        <div class="stat-label">高新技术企业</div>
+                    </div>
+                </div>
+                
+                <p>衡阳正积极推进创新型城市建设，加强产学研合作，促进科技成果转化，为经济社会发展提供科技支撑。南华大学的核科学技术、医学等学科在国内具有重要影响力。</p>
+                
+                <h2>未来发展展望</h2>
+                <div class="highlight">
+                    <p><strong>未来发展规划：</strong>衡阳将加快建设省域副中心城市，打造中南地区具有重要影响力的区域性中心城市。重点发展先进制造业、现代服务业和旅游业，建设现代化产业体系。同时，加强生态环境保护，建设宜居宜业宜游的美丽衡阳。</p>
+                </div>
+                
+                <p>衡阳未来发展的重点方向包括：</p>
+                <ul>
+                    <li><strong>产业升级</strong> - 推动传统产业转型升级，培育战略性新兴产业</li>
+                    <li><strong>城市建设</strong> - 优化城市空间布局，提升城市品质和功能</li>
+                    <li><strong>交通枢纽</strong> - 打造区域性综合交通枢纽，提升交通枢纽功能</li>
+                    <li><strong>科技创新</strong> - 建设区域性科技创新中心，提升自主创新能力</li>
+                    <li><strong>生态宜居</strong> - 加强生态环境保护，建设美丽宜居城市</li>
+                    <li><strong>开放合作</strong> - 积极参与"一带一路"建设，扩大对外开放</li>
+                </ul>
+                
+                <h2>重大项目</h2>
+                <p>衡阳正在推进一批重大项目建设，为未来发展奠定基础：</p>
+                <ul>
+                    <li><strong>衡阳国际物流港</strong> - 打造区域性物流枢纽，提升物流效率</li>
+                    <li><strong>衡州大道数字经济走廊</strong> - 发展数字经济，培育新经济增长点</li>
+                    <li><strong>南岳衡山旅游经济区</strong> - 提升旅游品质，打造国际旅游目的地</li>
+                    <li><strong>湘江滨水区开发</strong> - 打造城市滨水景观带，提升城市形象</li>
+                    <li><strong>衡阳科学城</strong> - 建设科技创新平台，集聚创新资源</li>
+                </ul>
+                
+                <div class="image-container">
+                    <img src="../image/25.jpg" alt="衡阳未来规划">
+                    <div class="image-caption">衡阳未来发展规划图</div>
+                </div>
+                
+                <h2>发展优势</h2>
+                <p>衡阳具有多方面的发展优势：</p>
+                <ul>
+                    <li><strong>区位优势</strong> - 地处中南地区中心位置，是重要的交通枢纽</li>
+                    <li><strong>产业优势</strong> - 工业基础雄厚，产业体系完整</li>
+                    <li><strong>资源优势</strong> - 自然资源丰富，人力资源充足</li>
+                    <li><strong>文化优势</strong> - 历史文化底蕴深厚，湖湘文化重要发源地</li>
+                    <li><strong>政策优势</strong> - 享受中部崛起、长江经济带等多重国家战略支持</li>
+                </ul>
+                
+                <p>随着这些优势的充分发挥和重大项目的推进，衡阳的未来发展前景广阔。衡阳正朝着建设现代化区域性中心城市的目标稳步前进，将为湖南乃至中部地区的发展作出更大贡献。</p>
+            </div>
+        </div>
+    </main>
+  
+</body>
+</html>

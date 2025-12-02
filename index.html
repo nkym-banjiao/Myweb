@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>衡阳 - 雁城介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        /* 导航样式 */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+        
+        .logo span {
+            color: #d32f2f;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #2c5aa0;
+            color: white;
+        }
+        
+        /* 主内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+        
+        /* 页面内容样式 */
+        .page-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-top: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2c5aa0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .content-card {
+            margin-bottom: 30px;
+        }
+        
+        .content-card h2 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .content-card p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .content-card ul, .content-card ol {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .content-card li {
+            margin-bottom: 8px;
+        }
+        
+        /* 图片样式 */
+        .image-container {
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        /* 特色部分 */
+        .highlight {
+            background-color: #f0f7ff;
+            border-left: 5px solid #2c5aa0;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">衡阳<span>·雁城</span></div>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="web/position.html">地理位置</a></li>
+                    <li><a href="web/history.html">衡阳历史</a></li>
+                    <li><a href="web/scenery.html">风景名胜</a></li>
+                    <li><a href="web/food.html">衡阳美食</a></li>
+                    <li><a href="web/development.html">衡阳发展</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+        <!-- 首页内容 -->
+        <div class="page-content">
+            <div class="page-header">
+                <h1>衡阳 - 雁城</h1>
+                <p>湖湘文化的重要发源地，中南地区重要的工业城市</p>
+            </div>
+            
+            <div class="content-card">
+                <div class="image-container">
+                    <img src="image/01.png" alt="衡阳城市风光">
+                    <div class="image-caption">衡阳城市风光</div>
+                </div>
+                
+                <h2>关于衡阳</h2>
+                <p>衡阳，湖南省下辖地级市，是长江中游城市群重要成员，湖南省域副中心城市，湘南地区的政治、经济、军事、文化中心。衡阳位于湖南省中南部，地处南岳衡山之南，因山南水北为"阳"，故得此名。又因"北雁南飞，至此歇翅停回"，栖息于市区回雁峰，故雅称"雁城"。</p>
+                
+                <p>衡阳历史悠久，文化深厚，是湖湘文化的重要发源地之一。作为中南地区重要的工业城市，衡阳拥有湖南第一家综合保税区和国家级高新区，被定位为国家承接产业转移示范区以及全国加工贸易重点承接地。</p>
+                
+                <div class="highlight">
+                    <p><strong>衡阳名片：</strong>全国文明城市、国家卫生城市、全国唯一的抗战纪念城、中国优秀旅游城市、全国科技进步先进市、全国双拥模范城、国家服务业综合改革试点城市、国家园林城市</p>
+                </div>
+                
+                <p>衡阳总面积1.53万平方公里，下辖5区5县，代管2个县级市。2024年末，衡阳市常住人口为643.43万人，是湖南省第二大城市。衡阳交通便利，京广铁路、京广高铁、湘桂铁路、衡柳铁路、怀邵衡铁路、吉衡铁路等在此交汇，是中国重要的交通枢纽之一。</p>
+
+            </div>
+        </div>
+
+</body>
+</html>
